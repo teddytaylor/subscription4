@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Subscription Workflow - The Brick Factory</title>
+    <meta name="description" content="Professional development solutions with flexible subscription tiers for technical teams">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Open Graph / Social Media Meta Tags -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="User Subscription Workflow - The Brick Factory">
+    <meta property="og:description" content="Professional development solutions with flexible subscription tiers">
+    <meta property="og:url" content="https://subscription-workflow-demo.netlify.app">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧱</text></svg>">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <h1>The Brick Factory</h1>
+                <p>Professional Development Solutions</p>
+            </div>
+            <div class="demo-notice" style="background: rgba(255,255,255,0.1); padding: 10px; border-radius: 8px; margin-top: 20px; text-align: center; color: rgba(255,255,255,0.9);">
+                <strong>🚀 Interactive Prototype</strong> - This is a fully functional demo for client review
+            </div>
+        </header>
+
+        <main class="main-content">
+            <section class="hero">
+                <h2>Choose Your Development Plan</h2>
+                <p>Select the subscription tier that best fits your technical requirements and team size.</p>
+            </section>
+
+            <!-- Subscription Tiers -->
+            <section class="subscription-tiers" id="subscription-tiers">
+                <div class="tier-card" data-tier="basic">
+                    <div class="tier-header">
+                        <h3>Basic</h3>
+                        <div class="price">
+                            <span class="currency">$</span>
+                            <span class="amount">29</span>
+                            <span class="period">/month</span>
+                        </div>
+                    </div>
+                    <div class="tier-features">
+                        <ul>
+                            <li>✓ Core development tools</li>
+                            <li>✓ Basic project templates</li>
+                            <li>✓ Community support</li>
+                            <li>✓ 5GB storage</li>
+                            <li>✓ Standard deployment</li>
+                        </ul>
+                    </div>
+                    <button class="select-tier-btn" data-tier="basic">Select Basic</button>
+                </div>
+
+                <div class="tier-card featured" data-tier="professional">
+                    <div class="tier-badge">Most Popular</div>
+                    <div class="tier-header">
+                        <h3>Professional</h3>
+                        <div class="price">
+                            <span class="currency">$</span>
+                            <span class="amount">79</span>
+                            <span class="period">/month</span>
+                        </div>
+                    </div>
+                    <div class="tier-features">
+                        <ul>
+                            <li>✓ Advanced development suite</li>
+                            <li>✓ Premium templates & components</li>
+                            <li>✓ Priority support</li>
+                            <li>✓ 50GB storage</li>
+                            <li>✓ Advanced deployment options</li>
+                            <li>✓ Team collaboration tools</li>
+                            <li>✓ API access</li>
+                        </ul>
+                    </div>
+                    <button class="select-tier-btn" data-tier="professional">Select Professional</button>
+                </div>
+
+                <div class="tier-card" data-tier="enterprise">
+                    <div class="tier-header">
+                        <h3>Enterprise</h3>
+                        <div class="price">
+                            <span class="currency">$</span>
+                            <span class="amount">199</span>
+                            <span class="period">/month</span>
+                        </div>
+                    </div>
+                    <div class="tier-features">
+                        <ul>
+                            <li>✓ Complete development platform</li>
+                            <li>✓ Custom templates & integrations</li>
+                            <li>✓ Dedicated support engineer</li>
+                            <li>✓ Unlimited storage</li>
+                            <li>✓ Enterprise deployment</li>
+                            <li>✓ Advanced team management</li>
+                            <li>✓ Full API suite</li>
+                            <li>✓ Custom integrations</li>
+                            <li>✓ SLA guarantee</li>
+                        </ul>
+                    </div>
+                    <button class="select-tier-btn" data-tier="enterprise">Select Enterprise</button>
+                </div>
+            </section>
+
+            <!-- Registration Form -->
+            <section class="registration-form" id="registration-form" style="display: none;">
+                <div class="form-container">
+                    <h3>Complete Your Registration</h3>
+                    <div class="selected-plan" id="selected-plan"></div>
+                    
+                    <form id="subscription-form" novalidate>
+                        <div class="form-group">
+                            <label for="firstName">First Name *</label>
+                            <input type="text" id="firstName" name="firstName" required>
+                            <span class="error-message" id="firstName-error"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="lastName">Last Name *</label>
+                            <input type="text" id="lastName" name="lastName" required>
+                            <span class="error-message" id="lastName-error"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" required>
+                            <span class="error-message" id="email-error"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="company">Company/Organization</label>
+                            <input type="text" id="company" name="company">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="role">Role/Title</label>
+                            <select id="role" name="role">
+                                <option value="">Select your role</option>
+                                <option value="developer">Software Developer</option>
+                                <option value="engineer">Software Engineer</option>
+                                <option value="architect">Solutions Architect</option>
+                                <option value="manager">Engineering Manager</option>
+                                <option value="lead">Tech Lead</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="teamSize">Team Size</label>
+                            <select id="teamSize" name="teamSize">
+                                <option value="">Select team size</option>
+                                <option value="1">Individual (1)</option>
+                                <option value="2-5">Small team (2-5)</option>
+                                <option value="6-20">Medium team (6-20)</option>
+                                <option value="21-50">Large team (21-50)</option>
+                                <option value="50+">Enterprise (50+)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="terms" name="terms" required>
+                                <span class="checkmark"></span>
+                                I agree to the <a href="#" target="_blank">Terms of Service</a> and <a href="#" target="_blank">Privacy Policy</a> *
+                            </label>
+                            <span class="error-message" id="terms-error"></span>
+                        </div>
+
+                        <div class="form-group checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="newsletter" name="newsletter">
+                                <span class="checkmark"></span>
+                                Subscribe to our technical newsletter and product updates
+                            </label>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn-secondary" id="back-btn">Back to Plans</button>
+                            <button type="submit" class="btn-primary" id="submit-btn">
+                                <span class="btn-text">Complete Registration</span>
+                                <span class="btn-loader" style="display: none;">Processing...</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Success Message -->
+            <section class="success-message" id="success-message" style="display: none;">
+                <div class="success-container">
+                    <div class="success-icon">✓</div>
+                    <h3>Registration Successful!</h3>
+                    <p>Welcome to The Brick Factory. Your <span id="success-plan"></span> subscription is now active.</p>
+                    <p>You'll receive a confirmation email with next steps and access instructions.</p>
+                    <div style="margin-top: 20px;">
+                        <button class="btn-primary" onclick="location.reload()">Start Over</button>
+                        <button class="btn-secondary" onclick="exportDemoData()" style="margin-left: 10px;">Export Demo Data</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2024 The Brick Factory. All rights reserved.</p>
+            <p style="margin-top: 10px; font-size: 0.8rem; opacity: 0.7;">
+                Prototype built with DDEV | 
+                <a href="test.html" style="color: rgba(255,255,255,0.8);">Test Suite</a> | 
+                <a href="#" onclick="exportDemoData(); return false;" style="color: rgba(255,255,255,0.8);">Export Data</a>
+            </p>
+        </footer>
+    </div>
+
+    <script src="js/app-static.js"></script>
+</body>
+</html>
